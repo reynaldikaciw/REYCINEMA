@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-gold: #D4AF37;
+  --color-brand-red: #8B0000;
+  --color-brand-dark: #0A0A0A;
+  --color-brand-grey: #1A1A1A;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-brand-dark);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  body {
+    @apply overflow-x-hidden;
+  }
+}
+
+@layer components {
+  .cinematic-overlay {
+    @apply absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40 pointer-events-none;
+  }
+
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl transition-all duration-500;
+  }
+
+  .hover-gold {
+    @apply transition-colors duration-300 hover:text-brand-gold;
+  }
+
+  .btn-primary {
+    @apply px-8 py-4 bg-brand-gold text-black font-bold rounded-full transition-transform duration-300 hover:scale-105 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply px-8 py-4 border border-white text-white font-bold rounded-full transition-all duration-300 hover:bg-white hover:text-black active:scale-95;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #000;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-brand-gold);
+  }
+}
+
+/* Animations */
+@keyframes progress {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+@keyframes pulse-gold {
+  0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+  70% { box-shadow: 0 0 0 20px rgba(212, 175, 55, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+}
+
+.pulse-animation {
+  animation: pulse-gold 2s infinite;
+}
+
+/* Loader Styles */
+#loader {
+  transition: opacity 1s ease-out, visibility 1s;
+}
+
+.loader-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Portfolio Hover Effects */
+.portfolio-item:hover .portfolio-info {
+  @apply opacity-100 translate-y-0;
+}
+
+.portfolio-item .portfolio-info {
+  @apply opacity-0 translate-y-4 transition-all duration-500;
+}
+
+.portfolio-item img {
+  @apply transition-transform duration-700 scale-100 brightness-75;
+}
+
+.portfolio-item:hover img {
+  @apply scale-110 brightness-100;
+}
